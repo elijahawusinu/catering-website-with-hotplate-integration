@@ -78,7 +78,7 @@ Brand colours and fonts are at the top of `css/styles.css` (`--color-accent`, et
 ### After the first deploy
 - **Quote form:** in Netlify go to *Forms*. If forms aren't detected, open *Site configuration → Forms*, enable form detection, then redeploy. Add an email notification under *Forms → Form notifications* so each quote request lands in your inbox.
 - **Custom domain:** *Domain management → Add a domain*. HTTPS is automatic.
-- **Sitemap:** replace `YOUR-SITE.netlify.app` in `sitemap.xml` and `robots.txt` with your domain.
+- **Sitemap:** the site is live at `eatwithkorede.netlify.app`. If you add a custom domain, replace that address in `sitemap.xml`, `robots.txt` and the `og:image` tags in each page.
 - **Test ordering:** tap a few Order Now buttons on your phone and make sure they open your Hotplate store.
 
 ---
