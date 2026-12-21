@@ -63,7 +63,9 @@
     var ig = C.instagram || {};
     var igHandle = (ig.handle || "").replace(/^@/, "");
     var igUrl = igHandle ? "https://www.instagram.com/" + encodeURIComponent(igHandle) + "/" : "";
-    var telHref = C.phone ? "tel:" + C.phone.replace(/[^\d+]/g, "") : "";
+    var telDigits = (C.phone || "").replace(/[^\d+]/g, "");
+    if (/^\d{10}$/.test(telDigits)) telDigits = "+1" + telDigits;   // US number without country code
+    var telHref = telDigits ? "tel:" + telDigits : "";
 
     // Text values: <span data-config="businessName"></span>
     $$("[data-config]").forEach(function (el) {
@@ -405,6 +407,19 @@
           .filter(Boolean).join(" or ");
         status.textContent = "Sorry, your request couldn't be sent right now. Please try again" +
           (contact ? ", or " + contact : "") + ".";
+        // Offer to send the same details by email, so the request isn't lost
+        if (C.email) {
+          var fd = new FormData(form), lines = [];
+          [["name", "Name"], ["email", "Email"], ["phone", "Phone"], ["event_type", "Event type"],
+           ["event_date", "Event date"], ["guests", "Guests"], ["location", "Location"], ["message", "Details"]]
+            .forEach(function (f) { if (fd.get(f[0])) lines.push(f[1] + ": " + fd.get(f[0])); });
+          var a = document.createElement("a");
+          a.className = "btn btn--outline btn--block mt-2";
+          a.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("Catering quote request") +
+            "&body=" + encodeURIComponent(lines.join("\n"));
+          a.textContent = "Send this request by email instead";
+          status.appendChild(a);
+        }
         status.hidden = false;
       });
     });

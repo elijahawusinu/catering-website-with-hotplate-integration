@@ -20,8 +20,8 @@ window.SITE_CONFIG = {
   openOrderLinksInNewTab: true,
 
   /* ---- Contact -------------------------------------------------------- */
-  phone: "(555) 123-4567",
-  email: "hello@example.com",
+  phone: "(240) 854-8709",
+  email: "chefkorede@aol.com",
   hours: [
     ["Monday – Friday", "9:00 am – 7:00 pm"],
     ["Saturday", "10:00 am – 6:00 pm"],
