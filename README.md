@@ -41,7 +41,7 @@ The site ships with **illustrated sample images** labelled "Sample image: replac
 
 | File | Used for | Suggested size |
 |---|---|---|
-| `images/hero.jpg` | Homepage banner | 1920 × 1100 |
+| `images/hero.jpg` | Homepage arched photo (a photo of you with your food works great) | 920 × 1150 (portrait, 4:5) |
 | `images/menu-hero.jpg`, `catering-hero.jpg`, `gallery-hero.jpg`, `contact-hero.jpg` | Page banners | 1920 × 720 |
 | `images/about.jpg`, `images/catering-setup.jpg` | Story & "why choose us" photos | 1000 × 800 |
 | `images/menu/*.jpg` | Dish photos | 800 × 600 (4:3) |
@@ -59,7 +59,7 @@ To add or remove gallery photos, edit `js/gallery-data.js`.
 
 ### e) Text & colours
 Page text lives in the `.html` files; search for the words you want to change. The sample testimonials, stats (e.g. "500+ events") and package prices are **placeholders: replace them with your real numbers and reviews**.
-Brand colours and fonts are at the top of `css/styles.css` (`--color-accent`, etc.).
+Brand colours and fonts are at the top of `css/styles.css` (`--color-gold`, `--font-script`, etc.).
 
 ---
 
