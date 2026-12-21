@@ -377,6 +377,37 @@
     }
     var date = $("#event-date");
     if (date) date.min = new Date().toISOString().slice(0, 10);
+
+    // Send the quote request to Netlify Forms in the background, so a problem
+    // shows a friendly message instead of an error page.
+    var form = sel.form;
+    var status = $(".form-status", form);
+    var button = $('button[type="submit"]', form);
+    if (!form || !window.fetch) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var label = button.textContent;
+      button.disabled = true;
+      button.textContent = "Sending…";
+      if (status) status.hidden = true;
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form)).toString(),
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        window.location.href = form.getAttribute("action") || "thank-you.html";
+      }).catch(function () {
+        button.disabled = false;
+        button.textContent = label;
+        if (!status) return;
+        var contact = [C.phone ? "call or text " + C.phone : "", C.email ? "email " + C.email : ""]
+          .filter(Boolean).join(" or ");
+        status.textContent = "Sorry, your request couldn't be sent right now. Please try again" +
+          (contact ? ", or " + contact : "") + ".";
+        status.hidden = false;
+      });
+    });
   }
 
   /* ---------- Boot ---------- */
