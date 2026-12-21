@@ -74,7 +74,7 @@
 
     // Page title: replace the default business name with the configured one
     if (C.businessName) {
-      document.title = document.title.replace("Savor & Spice Catering", C.businessName);
+      document.title = document.title.replace("eatwithkorede", C.businessName);
     }
 
     // Order Now buttons → Hotplate storefront

@@ -28,10 +28,10 @@
     Cache-Control = "public, max-age=0, must-revalidate"
 
 # Friendly short links, e.g. yoursite.com/order goes straight to your Hotplate store.
-# Replace the URL below with your Hotplate storefront link.
+# Keep this the same as hotplateUrl in js/config.js.
 [[redirects]]
   from = "/order"
-  to = "https://www.hotplate.com/YOUR-STOREFRONT"
+  to = "https://www.hotplate.com/eatwithkorede"
   status = 302
   force = true
 

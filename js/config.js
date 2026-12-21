@@ -6,7 +6,7 @@
 
 window.SITE_CONFIG = {
   /* ---- Business basics ---------------------------------------------- */
-  businessName: "Savor & Spice Catering",
+  businessName: "eatwithkorede",
   tagline: "Fresh, made-from-scratch food for every occasion",
   city: "Your City",                      // shown in the footer and contact page
   serviceArea: "Your City & surrounding areas (within 30 miles)",
@@ -16,7 +16,7 @@ window.SITE_CONFIG = {
      "Order Now" button on the site will send customers to it, where they
      choose items, pick a pickup or delivery time and pay.
      Example: "https://www.hotplate.com/yourstorename"                    */
-  hotplateUrl: "https://www.hotplate.com/YOUR-STOREFRONT",
+  hotplateUrl: "https://www.hotplate.com/eatwithkorede",
   openOrderLinksInNewTab: true,
 
   /* ---- Contact -------------------------------------------------------- */
@@ -40,7 +40,7 @@ window.SITE_CONFIG = {
      If both are empty, the site shows a photo grid that links to your
      profile.                                                             */
   instagram: {
-    handle: "yourhandle",
+    handle: "eatwithkorede",
     posts: [],
     widgetEmbedUrl: "",
   },

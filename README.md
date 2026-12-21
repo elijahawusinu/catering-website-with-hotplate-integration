@@ -31,7 +31,7 @@ Open `js/config.js` and fill in:
 
 That one file updates every page.
 
-> Also replace `https://www.hotplate.com/YOUR-STOREFRONT` in **`netlify.toml`** so the short link `yoursite.com/order` goes to your store (handy for your Instagram bio and flyers).
+> If your Hotplate link ever changes, also update it in **`netlify.toml`**, which powers the short link `yoursite.com/order` (handy for your Instagram bio and flyers).
 
 ### b) Menu: `js/menu-data.js`
 Each dish has a name, description, price, category, photo and optional tags (`Vegan`, `Spicy`, `Popular`…). Set `featured: true` to show a dish on the homepage. Keep prices in step with your Hotplate store; customers pay what Hotplate shows.
