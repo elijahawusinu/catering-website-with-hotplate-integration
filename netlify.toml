@@ -1,0 +1,54 @@
+# Netlify configuration: static site, no build step, no backend.
+[build]
+  publish = "."
+
+# Security headers for every page
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# Images rarely change: let browsers cache them for a week
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# CSS & JS: always check for updates so edits to config.js show up straight away
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Friendly short links, e.g. yoursite.com/order goes straight to your Hotplate store.
+# Replace the URL below with your Hotplate storefront link.
+[[redirects]]
+  from = "/order"
+  to = "https://www.hotplate.com/YOUR-STOREFRONT"
+  status = 302
+  force = true
+
+# Clean URLs: /menu, /catering, etc.
+[[redirects]]
+  from = "/menu"
+  to = "/menu.html"
+  status = 200
+[[redirects]]
+  from = "/catering"
+  to = "/catering.html"
+  status = 200
+[[redirects]]
+  from = "/gallery"
+  to = "/gallery.html"
+  status = 200
+[[redirects]]
+  from = "/contact"
+  to = "/contact.html"
+  status = 200

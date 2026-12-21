@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# Secrets & local settings
+.env
+.env.*
+# Netlify CLI & packages
+.netlify/
+node_modules/
+# Packaged copies of the site
+*.zip

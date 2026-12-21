@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# After you deploy, replace the address below with your real domain
+Sitemap: https://YOUR-SITE.netlify.app/sitemap.xml
