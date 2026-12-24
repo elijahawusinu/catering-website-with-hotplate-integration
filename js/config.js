@@ -39,7 +39,11 @@ window.SITE_CONFIG = {
      profile.                                                             */
   instagram: {
     handle: "eatwithkorede",
-    posts: [],
+    posts: [
+      "https://www.instagram.com/reel/DZTEieHPNgw/",
+      "https://www.instagram.com/p/DXsaO2FCUhB/",
+      "https://www.instagram.com/p/DZIiM3LiZR-/",
+    ],
     widgetEmbedUrl: "",
   },
 
