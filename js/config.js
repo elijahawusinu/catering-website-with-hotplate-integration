@@ -8,8 +8,8 @@ window.SITE_CONFIG = {
   /* ---- Business basics ---------------------------------------------- */
   businessName: "eatwithkorede",
   tagline: "Fresh, made-from-scratch food for every occasion",
-  city: "Your City",                      // shown in the footer and contact page
-  serviceArea: "Your City & surrounding areas (within 30 miles)",
+  city: "Baltimore & Bowie, MD",          // shown in the footer
+  serviceArea: "Baltimore, Bowie & surrounding areas",   // shown on the contact page
 
   /* ---- ORDERING: your Hotplate storefront ----------------------------
      Paste the full link to your Hotplate storefront here. Every
@@ -23,9 +23,7 @@ window.SITE_CONFIG = {
   phone: "(240) 854-8709",
   email: "chefkorede@aol.com",
   hours: [
-    ["Monday – Friday", "9:00 am – 7:00 pm"],
-    ["Saturday", "10:00 am – 6:00 pm"],
-    ["Sunday", "Events only"],
+    ["Monday – Sunday", "Open 24 hours"],
   ],
 
   /* ---- Instagram -------------------------------------------------------
