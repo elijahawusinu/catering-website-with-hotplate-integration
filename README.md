@@ -34,7 +34,7 @@ That one file updates every page.
 > If your Hotplate link ever changes, also update it in **`netlify.toml`**, which powers the short link `yoursite.com/order` (handy for your Instagram bio and flyers).
 
 ### b) Menu: `js/menu-data.js`
-Each dish has a name, description, price, category, photo and optional tags (`Vegan`, `Spicy`, `Popular`…). Set `featured: true` to show a dish on the homepage. Keep prices in step with your Hotplate store; customers pay what Hotplate shows.
+Each dish has a name, description, prices by size (half pan, full pan), a category, and an optional photo and tags. Set `featured: true` to show a dish on the homepage. Keep prices in step with your Hotplate store; customers pay what Hotplate shows.
 
 ### c) Photos: `images/`
 The site ships with **illustrated sample images** labelled "Sample image: replace with your photo". To swap them, **save your photo over the sample file with the exact same name** (as a `.jpg`). No code changes needed.
@@ -44,7 +44,7 @@ The site ships with **illustrated sample images** labelled "Sample image: replac
 | `images/hero.jpg` | Homepage arched photo (a photo of you with your food works great) | 920 × 1150 (portrait, 4:5) |
 | `images/menu-hero.jpg`, `catering-hero.jpg`, `gallery-hero.jpg`, `contact-hero.jpg` | Page banners | 1920 × 720 |
 | `images/about.jpg`, `images/catering-setup.jpg` | Story & "why choose us" photos | 1000 × 800 |
-| `images/menu/*.jpg` | Dish photos | 800 × 600 (4:3) |
+| `images/menu/*.jpg` | Dish photos (add the file, then set `image` on that dish in `js/menu-data.js`) | 800 × 600 (4:3) |
 | `images/gallery/g01–g12.jpg` | Gallery & Instagram grid | any shape, ~900 px wide |
 | `images/og-image.jpg` | Preview image when the link is shared | 1200 × 630 |
 

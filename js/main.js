@@ -150,15 +150,21 @@
   }
   function dishCard(item) {
     var tags = (item.tags || []).map(function (t) { return '<span class="' + tagClass(t) + '">' + esc(t) + "</span>"; }).join("");
+    var media = item.image
+      ? '<div class="card__media"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" width="800" height="600"></div>'
+      : "";
+    var prices = (item.prices || []).map(function (p) {
+      return '<li><span class="price-list__size">' + esc(p[0]) + '</span><span class="price">' + esc(p[1]) + "</span></li>";
+    }).join("");
     return (
       '<article class="card reveal">' +
-        '<div class="card__media"><img src="' + esc(item.image) + '" alt="' + esc(item.name) + '" loading="lazy" width="800" height="600"></div>' +
+        media +
         '<div class="card__body">' +
           (tags ? '<div class="tags">' + tags + "</div>" : "") +
           '<div class="menu-item__head"><h3>' + esc(item.name) + "</h3></div>" +
           "<p>" + esc(item.description) + "</p>" +
           '<div class="card__footer">' +
-            '<span class="price">' + esc(item.price) + "</span>" +
+            '<ul class="price-list">' + prices + "</ul>" +
             '<a class="btn btn--primary btn--sm" href="#" data-order aria-label="Order ' + esc(item.name) + ' on our online store">Order Now</a>' +
           "</div>" +
         "</div>" +

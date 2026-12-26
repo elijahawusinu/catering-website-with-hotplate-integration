@@ -3,168 +3,150 @@
    "Featured dishes" section on the homepage are built from this list.
 
    Each dish:
-     name, description, price (text, so "$45" or "$12 / person" both work)
+     name, description
+     prices:    one or more sizes, each written as ["Size", "$price"]
      category:  must match one of the category ids below
-     image:     path to a photo in /images/menu/ (overwrite the sample files
-                with your own photos using the same names, or add new ones)
-     tags:      optional labels, e.g. "Vegan", "Gluten-free", "Spicy", "Popular"
-     featured:  true to show it on the homepage
-   Prices are a guide: customers pay the prices set in your Hotplate store.
+     featured:  true to show it on the homepage (up to 6 dishes)
+     image:     optional photo, e.g. "images/menu/jollof-rice.jpg".
+                Leave it out until you have a real photo of that dish.
+     tags:      optional labels, e.g. "Spicy", "Popular"
+   Keep prices the same as in your Hotplate store: customers pay what
+   Hotplate shows.
    ========================================================================== */
 
 window.MENU_CATEGORIES = [
-  { id: "trays",    name: "Party Trays" },
-  { id: "mains",    name: "Mains" },
-  { id: "sides",    name: "Sides & Salads" },
-  { id: "small",    name: "Small Bites" },
-  { id: "desserts", name: "Desserts" },
-  { id: "drinks",   name: "Drinks" },
+  { id: "rice", name: "Rice & Pasta" },
+  { id: "stews", name: "Soups & Stews" },
+  { id: "meat", name: "Meat & Fish" },
+  { id: "sides", name: "Sides & Shawarma" },
 ];
 
 window.MENU_ITEMS = [
-  // ---- Party trays -----------------------------------------------------
+  // ---- Rice & Pasta ---------------------------------------------------
   {
-    name: "Signature Rice Party Tray",
-    description: "Smoky, slow-cooked seasoned rice with sweet peppers. Half tray serves 10–12.",
-    price: "$85",
-    category: "trays",
-    image: "images/menu/rice-tray.jpg",
-    tags: ["Popular"],
+    name: "Jollof Rice",
+    description: "The party favorite. Smoky, rich, deep red rice with bold Nigerian flavor in every spoonful.",
+    prices: [["Half pan", "$70"], ["Full pan", "$140"]],
+    category: "rice",
     featured: true,
   },
   {
-    name: "Grilled Chicken Tray",
-    description: "Marinated overnight in our house spice blend, flame-grilled and glazed. 24 pieces.",
-    price: "$110",
-    category: "trays",
-    image: "images/menu/grilled-chicken.jpg",
-    tags: ["Gluten-free"],
-    featured: true,
+    name: "Fried Rice",
+    description: "Colorful, savory Nigerian-style fried rice that belongs on every party table.",
+    prices: [["Half pan", "$75"], ["Full pan", "$145"]],
+    category: "rice",
   },
   {
-    name: "Garden Pasta Tray",
-    description: "Penne in a roasted tomato and basil sauce with seasonal vegetables. Serves 10–12.",
-    price: "$70",
-    category: "trays",
-    image: "images/menu/pasta-tray.jpg",
-    tags: ["Vegetarian"],
+    name: "Spaghetti Tray",
+    description: "Saucy, well-seasoned spaghetti that kids and adults both go back for.",
+    prices: [["Half pan", "$60"], ["Full pan", "$110"]],
+    category: "rice",
+  },
+  {
+    name: "Alfredo Pasta Tray",
+    description: "Pasta coated in a rich, creamy Alfredo sauce. Pure comfort by the tray.",
+    prices: [["Half pan", "$60"], ["Full pan", "$120"]],
+    category: "rice",
   },
 
-  // ---- Mains -----------------------------------------------------------
+  // ---- Soups & Stews --------------------------------------------------
   {
-    name: "Herb-Roasted Salmon",
-    description: "Citrus and dill roasted salmon fillet with lemon butter sauce.",
-    price: "$24",
-    category: "mains",
-    image: "images/menu/salmon.jpg",
-    tags: ["Gluten-free"],
+    name: "Efo Riro",
+    description: "Rich Yoruba-style spinach stew, slow-simmered in a savory pepper base.",
+    prices: [["Half pan", "$160"], ["Full pan", "$300"]],
+    category: "stews",
+  },
+  {
+    name: "Egusi",
+    description: "Hearty, nutty melon seed soup with deep traditional flavor. Made for swallow.",
+    prices: [["Half pan", "$170"], ["Full pan", "$330"]],
+    category: "stews",
     featured: true,
   },
   {
-    name: "Braised Beef Stew",
-    description: "Tender beef slow-braised in a rich tomato and pepper sauce. Comfort in a bowl.",
-    price: "$19",
-    category: "mains",
-    image: "images/menu/beef-stew.jpg",
-    tags: ["Spicy"],
+    name: "Assorted Meat Stew",
+    description: "A mix of assorted meats simmered in a bold, peppery tomato stew.",
+    prices: [["Half pan", "$160"], ["Full pan", "$270"]],
+    category: "stews",
   },
   {
-    name: "Coconut Vegetable Curry",
-    description: "Seasonal vegetables and chickpeas simmered in a fragrant coconut curry.",
-    price: "$16",
-    category: "mains",
-    image: "images/menu/veg-curry.jpg",
-    tags: ["Vegan", "Gluten-free"],
+    name: "Beef or Chicken Stew",
+    description: "Classic Nigerian red stew with your choice of beef or chicken.",
+    prices: [["Half pan", "$100"], ["Full pan", "$220"]],
+    category: "stews",
+  },
+  {
+    name: "Plain Stew",
+    description: "Our classic Nigerian red stew without meat pieces, ready to pour over rice, yam or anything you like.",
+    prices: [["Half pan", "$60"], ["Full pan", "$105"]],
+    category: "stews",
+  },
+  {
+    name: "Goat Meat Stew",
+    description: "Tender goat meat in a rich, spicy stew that tastes like a celebration.",
+    prices: [["Half pan", "$160"], ["Full pan", "$300"]],
+    category: "stews",
+  },
+  {
+    name: "Ayamase Stew",
+    description: "The famous green pepper \"designer stew.\" Bold, spicy and unforgettable over white rice.",
+    prices: [["Half pan", "$150"], ["Full pan", "$300"]],
+    category: "stews",
+    featured: true,
   },
 
-  // ---- Sides & salads --------------------------------------------------
+  // ---- Meat & Fish ----------------------------------------------------
   {
-    name: "Sweet Fried Plantains",
-    description: "Ripe plantains, caramelised golden and finished with flaky sea salt.",
-    price: "$8",
+    name: "Turkey Tray",
+    description: "Juicy, well-seasoned turkey, cooked until golden and full of flavor.",
+    prices: [["Half pan", "$100"], ["Full pan", "$250"]],
+    category: "meat",
+  },
+  {
+    name: "Chicken Tray",
+    description: "Juicy, golden chicken seasoned the Nigerian way. An easy crowd-pleaser.",
+    prices: [["Half pan", "$40"], ["Full pan", "$90"]],
+    category: "meat",
+  },
+  {
+    name: "Salmon Tray",
+    description: "Tender, flaky salmon with a bold, savory seasoning.",
+    prices: [["Half pan", "$140"], ["Full pan", "$250"]],
+    category: "meat",
+    featured: true,
+  },
+  {
+    name: "Suya Tray",
+    description: "Smoky, spicy grilled suya with that true street-side Nigerian kick.",
+    prices: [["Half pan", "$50"], ["Full pan", "$100"]],
+    category: "meat",
+    featured: true,
+  },
+
+  // ---- Sides & Shawarma -----------------------------------------------
+  {
+    name: "Plantain Tray",
+    description: "Sweet, golden fried plantain with soft centers and caramelized edges.",
+    prices: [["Half pan", "$40"], ["Full pan", "$65"]],
     category: "sides",
-    image: "images/menu/plantains.jpg",
-    tags: ["Vegan", "Popular"],
-    featured: true,
   },
   {
-    name: "Market Green Salad",
-    description: "Crisp greens, cucumber, cherry tomato and herbs with house vinaigrette.",
-    price: "$9",
+    name: "Gizdodo Tray",
+    description: "Gizzard and sweet fried plantain tossed together in a bold pepper sauce.",
+    prices: [["Half pan", "$90"], ["Full pan", "$140"]],
     category: "sides",
-    image: "images/menu/green-salad.jpg",
-    tags: ["Vegan"],
+    featured: true,
   },
   {
-    name: "Creamy Coleslaw",
-    description: "Classic crunchy slaw with a light, tangy dressing.",
-    price: "$6",
+    name: "Coleslaw Tray",
+    description: "Cool, creamy and crunchy. The perfect partner for rice and grilled meats.",
+    prices: [["Tray", "$60"]],
     category: "sides",
-    image: "images/menu/coleslaw.jpg",
-    tags: ["Vegetarian"],
-  },
-
-  // ---- Small bites -----------------------------------------------------
-  {
-    name: "Mini Meat Pies (12)",
-    description: "Flaky, buttery pastry filled with spiced minced beef and potato.",
-    price: "$30",
-    category: "small",
-    image: "images/menu/meat-pies.jpg",
-    tags: ["Popular"],
-    featured: true,
   },
   {
-    name: "Spiced Beef Skewers (12)",
-    description: "Thin-sliced beef rubbed with peanut-chilli spice, grilled to order.",
-    price: "$36",
-    category: "small",
-    image: "images/menu/skewers.jpg",
-    tags: ["Spicy"],
-  },
-  {
-    name: "Spring Rolls (20)",
-    description: "Crispy vegetable spring rolls with sweet chilli dipping sauce.",
-    price: "$28",
-    category: "small",
-    image: "images/menu/spring-rolls.jpg",
-    tags: ["Vegetarian"],
-  },
-
-  // ---- Desserts --------------------------------------------------------
-  {
-    name: "Sugar Doughnut Bites (24)",
-    description: "Soft, golden doughnut bites tossed in cinnamon sugar. Impossible to eat just one.",
-    price: "$18",
-    category: "desserts",
-    image: "images/menu/dough-bites.jpg",
-    tags: ["Vegetarian", "Popular"],
-    featured: true,
-  },
-  {
-    name: "Celebration Sheet Cake",
-    description: "Vanilla or chocolate sponge with buttercream. Serves 24. Message included.",
-    price: "$65",
-    category: "desserts",
-    image: "images/menu/cake.jpg",
-    tags: ["Vegetarian"],
-  },
-
-  // ---- Drinks ----------------------------------------------------------
-  {
-    name: "Hibiscus Iced Tea (1 gal)",
-    description: "Chilled hibiscus infusion with ginger, pineapple and mint.",
-    price: "$22",
-    category: "drinks",
-    image: "images/menu/hibiscus.jpg",
-    tags: ["Vegan"],
-  },
-  {
-    name: "Fresh Lemonade (1 gal)",
-    description: "Hand-squeezed lemons, lightly sweetened.",
-    price: "$20",
-    category: "drinks",
-    image: "images/menu/lemonade.jpg",
-    tags: ["Vegan"],
+    name: "Shawarma",
+    description: "Warm, loaded and full of flavor, wrapped up and ready to eat. Priced per wrap.",
+    prices: [["Each", "$20"]],
+    category: "sides",
   },
 ];
