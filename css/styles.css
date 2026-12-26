@@ -276,7 +276,7 @@ p { margin: 0 0 1em; }
 .card__body { padding: 1.5rem 1.5rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
 .card__body p { color: var(--color-ink-soft); font-size: 0.97rem; }
 .card__footer {
-  margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
+  margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem;
   padding-top: 1rem; border-top: 1px solid var(--color-line);
 }
 
@@ -293,6 +293,10 @@ p { margin: 0 0 1em; }
 
 /* ---------- Menu ---------- */
 .price { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; color: var(--color-gold); }
+.price-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.2rem; }
+.price-list li { margin: 0; }
+.price-list .price { display: block; line-height: 1.2; }
+.price-list__size { display: block; font-size: 0.8rem; color: var(--color-ink-soft); white-space: nowrap; }
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
 .tag {
   font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
