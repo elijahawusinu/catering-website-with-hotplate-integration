@@ -337,20 +337,16 @@
       return;
     }
 
-    // 2) Official Instagram embeds of chosen posts
+    // 2) Chosen posts: Instagram's own embed, cropped to just the picture (see .ig-post
+    //    in styles.css) so every post is the same size and matches the site colours
     if (posts.length) {
-      host.innerHTML = '<div class="ig-embeds">' + posts.slice(0, 6).map(function (url) {
-        return '<blockquote class="instagram-media" data-instgrm-permalink="' + esc(url) +
-          '" data-instgrm-version="14"><a href="' + esc(url) + '" target="_blank" rel="noopener">View this post on Instagram</a></blockquote>';
+      host.innerHTML = '<div class="ig-posts">' + posts.slice(0, 6).map(function (url) {
+        var base = url.split(/[?#]/)[0].replace(/\/*$/, "/");
+        return '<a class="ig-post" href="' + esc(base) + '" target="_blank" rel="noopener">' +
+          '<span class="ig-post__frame"><iframe src="' + esc(base) + 'embed/" title="Instagram post" loading="lazy" ' +
+            'scrolling="no" tabindex="-1" aria-hidden="true"></iframe></span>' +
+          '<span class="ig-post__label">' + icon("instagram") + "View on Instagram</span></a>";
       }).join("") + "</div>";
-      if (window.instgrm && window.instgrm.Embeds) {
-        window.instgrm.Embeds.process();
-      } else {
-        var s = document.createElement("script");
-        s.async = true;
-        s.src = "https://www.instagram.com/embed.js";
-        document.body.appendChild(s);
-      }
       return;
     }
 
