@@ -440,8 +440,26 @@ p { margin: 0 0 1em; }
 .ig-tile svg { position: absolute; z-index: 1; inset: 0; margin: auto; width: 32px; height: 32px; color: var(--color-gold); opacity: 0; transition: opacity .3s; }
 .ig-tile:hover::after, .ig-tile:hover svg { opacity: 1; }
 .ig-tile:hover img { transform: scale(1.06); }
-.ig-embeds { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); justify-items: center; }
-.ig-embeds .instagram-media { min-width: 0 !important; width: 100% !important; max-width: 420px !important; }
+.ig-posts { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+.ig-post {
+  width: 281px; flex-shrink: 0; overflow: hidden; display: block; text-decoration: none; color: var(--color-gold);
+  background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius); transition: border-color .25s;
+}
+.ig-post:hover { border-color: var(--color-gold); }
+/* The embed is a fixed 380px wide so the picture always sits in the same place;
+   the offsets below hide Instagram's white header, footer and borders. */
+.ig-post__frame { display: block; position: relative; height: 349px; overflow: hidden; background: var(--color-surface-2); }
+.ig-post__frame iframe {
+  position: absolute; top: 0; left: 0; width: 380px; height: 760px; border: 0; pointer-events: none;
+  transform-origin: 0 0; transform: scale(0.93) translate(-39px, -78px);
+}
+.ig-post__label { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem; font-size: 0.85rem; letter-spacing: 0.04em; }
+.ig-post__label svg { width: 18px; height: 18px; }
+@media (max-width: 640px) {
+  .ig-posts { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; padding-bottom: 0.4rem; }
+  .ig-post { scroll-snap-align: start; }
+}
 .ig-widget { width: 100%; border: 0; overflow: hidden; min-height: 420px; border-radius: var(--radius); }
 .ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2.2rem; }
 .ig-head h2 { margin: 0 0 0.3rem; }

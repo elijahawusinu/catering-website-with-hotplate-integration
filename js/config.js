@@ -34,7 +34,7 @@ window.SITE_CONFIG = {
   /* ---- Instagram -------------------------------------------------------
      handle:        your username, without the @.
      posts:         OPTIONAL. Paste links to specific posts or reels to show
-                    them as live Instagram embeds, e.g.
+                    them as same-size pictures that open the post, e.g.
                     ["https://www.instagram.com/p/ABC123xyz/",
                      "https://www.instagram.com/reel/DEF456uvw/"]
      widgetEmbedUrl OPTIONAL. If you use a free feed widget such as
