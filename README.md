@@ -25,6 +25,7 @@ Open `js/config.js` and fill in:
 |---|---|
 | `businessName`, `tagline`, `city`, `serviceArea` | Your business info |
 | `hotplateUrl` | **Your Hotplate storefront link**, e.g. `https://www.hotplate.com/yourstore` |
+| `hotplateMenuUrl` | Link to your current Hotplate drop, opened by the Order Now button on each dish. Update it if you start a new drop |
 | `phone`, `email`, `hours` | Contact details and opening hours |
 | `instagram.handle` | Your Instagram username (without @) |
 | `facebookUrl`, `tiktokUrl` | Optional; leave `""` to hide |
