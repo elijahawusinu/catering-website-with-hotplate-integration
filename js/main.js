@@ -81,8 +81,8 @@
 
     // Order Now buttons → Hotplate storefront
     $$("[data-order]").forEach(function (a) {
-      // A dish can have its own link (orderUrl in menu-data.js); otherwise use the main store page
-      var url = a.getAttribute("data-order") || C.hotplateUrl;
+      // Dish buttons skip the storefront and open the order page with all the dishes
+      var url = (a.getAttribute("data-order") === "dish" && C.hotplateMenuUrl) || C.hotplateUrl;
       if (!url) return;
       a.href = url;
       if (C.openOrderLinksInNewTab !== false) {
@@ -167,7 +167,7 @@
           "<p>" + esc(item.description) + "</p>" +
           '<div class="card__footer">' +
             '<ul class="price-list">' + prices + "</ul>" +
-            '<a class="btn btn--primary btn--sm" href="#" data-order="' + esc(item.orderUrl) + '" aria-label="Order ' + esc(item.name) + ' on our online store">Order Now</a>' +
+            '<a class="btn btn--primary btn--sm" href="#" data-order="dish" aria-label="Order ' + esc(item.name) + ' on our online store">Order Now</a>' +
           "</div>" +
         "</div>" +
       "</article>"

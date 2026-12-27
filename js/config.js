@@ -17,6 +17,11 @@ window.SITE_CONFIG = {
      choose items, pick a pickup or delivery time and pay.
      Example: "https://www.hotplate.com/yourstorename"                    */
   hotplateUrl: "https://www.hotplate.com/eatwithkorede",
+
+  /* The Order Now button on each dish opens this page, which lists all your
+     dishes. The link belongs to your current Hotplate drop: if you start a
+     new drop, paste its link here. Leave "" to use hotplateUrl instead.    */
+  hotplateMenuUrl: "https://www.hotplate.com/eatwithkorede/1226cab5-0fea-4e2a-a523-e6d4fc4e103c",
   openOrderLinksInNewTab: true,
 
   /* ---- Contact -------------------------------------------------------- */

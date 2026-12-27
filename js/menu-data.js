@@ -7,9 +7,6 @@
      prices:    one or more sizes, each written as ["Size", "$price"]
      category:  must match one of the category ids below
      featured:  true to show it on the homepage (up to 6 dishes)
-     orderUrl:  optional link straight to this dish on Hotplate. Without it,
-                Order Now opens your main Hotplate page. Update or remove it
-                if the dish's Hotplate link changes (e.g. with a new drop).
      image:     optional photo, e.g. "images/menu/jollof-rice.jpg".
                 Leave it out until you have a real photo of that dish.
      tags:      optional labels, e.g. "Spicy", "Popular"
